@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "521347333007",
+    "project_id": "student-wallet-f2ab4",
+    "storage_bucket": "student-wallet-f2ab4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:521347333007:android:f4b4d9a8c13e34df2429fa",
+        "android_client_info": {
+          "package_name": "com.example.srs_mobileapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBF-kd0UpF0eIOJ9HABQVE59cthYStYH2Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
