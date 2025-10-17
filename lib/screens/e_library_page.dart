@@ -101,7 +101,7 @@ class _ELibraryPageState extends State<ELibraryPage> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xff6a11cb), Color(0xff2575fc)],
+                  colors: [Color(0xFF0865B1), Color(0xff2575fc)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -180,7 +180,7 @@ class _ELibraryPageState extends State<ELibraryPage> {
                       margin: const EdgeInsets.symmetric(horizontal: 8),
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
-                        color: isSelected ? const Color(0xff6a11cb) : Colors.white,
+                        color: isSelected ? const Color(0xff0a73c6) : Colors.white,
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(

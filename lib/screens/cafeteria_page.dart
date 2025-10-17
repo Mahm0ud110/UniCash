@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:carousel_slider/carousel_slider.dart';
 
 class CafeteriaPage extends StatefulWidget {
   const CafeteriaPage({super.key});
@@ -12,6 +11,7 @@ class CafeteriaPage extends StatefulWidget {
 class _CafeteriaPageState extends State<CafeteriaPage> {
   String _selectedCategory = "All";
   List<Map<String, dynamic>> _cart = [];
+  final TextEditingController _searchController = TextEditingController(); // 👈 للتحكم في البحث
 
   final List<Map<String, dynamic>> _categories = [
     {"name": "All", "icon": Icons.all_inclusive},
@@ -28,9 +28,13 @@ class _CafeteriaPageState extends State<CafeteriaPage> {
     {"name": "Juice", "category": "Drinks", "price": 15.0, "image": "https://cdn-icons-png.flaticon.com/512/135/135620.png"},
   ];
 
+  // 🔍 دالة تصفية المنتجات حسب البحث والفئة
   List<Map<String, dynamic>> get _filteredProducts {
+    String query = _searchController.text.toLowerCase();
     return _products.where((p) {
-      return _selectedCategory == "All" || p["category"] == _selectedCategory;
+      bool matchesCategory = _selectedCategory == "All" || p["category"] == _selectedCategory;
+      bool matchesSearch = p["name"].toLowerCase().contains(query);
+      return matchesCategory && matchesSearch;
     }).toList();
   }
 
@@ -45,7 +49,7 @@ class _CafeteriaPageState extends State<CafeteriaPage> {
   }
 
   int get _estimatedTime {
-    return 5 * _cart.length; // 5 mins per item
+    return 5 * _cart.length;
   }
 
   void _addToCart(Map<String, dynamic> product) {
@@ -77,7 +81,7 @@ class _CafeteriaPageState extends State<CafeteriaPage> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Colors.deepPurple, Colors.blue],
+                  colors: [Color(0xFF0865B1), Color(0xff2575fc)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -104,6 +108,38 @@ class _CafeteriaPageState extends State<CafeteriaPage> {
 
             const SizedBox(height: 12),
 
+            // 🔍 Search Bar
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: TextField(
+                controller: _searchController,
+                decoration: InputDecoration(
+                  hintText: "Search items...",
+                  prefixIcon: const Icon(Icons.search, color: Colors.grey),
+                  filled: true,
+                  fillColor: Colors.white,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: Colors.grey.shade300),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: const BorderSide(color: Colors.blue, width: 2),
+                  ),
+                ),
+                onChanged: (_) {
+                  setState(() {}); // لتحديث القائمة عند الكتابة
+                },
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
             // Categories
             SizedBox(
               height: 70,
@@ -125,7 +161,7 @@ class _CafeteriaPageState extends State<CafeteriaPage> {
                       margin: const EdgeInsets.symmetric(horizontal: 8),
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       decoration: BoxDecoration(
-                        color: isSelected ? Colors.deepPurple : Colors.white,
+                        color: isSelected ? Colors.blue : Colors.white,
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
@@ -186,37 +222,48 @@ class _CafeteriaPageState extends State<CafeteriaPage> {
                           children: [
                             ClipRRect(
                               borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
-                              child: Image.network(product["image"],
-                                  height: 100, width: double.infinity, fit: BoxFit.contain)
-                                  .animate()
+                              child: Image.network(
+                                product["image"].trim(), // 👈 لإزالة المسافات الزائدة في الرابط
+                                height: 100,
+                                width: double.infinity,
+                                fit: BoxFit.contain,
+                              ).animate()
                                   .fadeIn(duration: 400.ms)
                                   .scaleXY(begin: 0.8, end: 1.0, duration: 400.ms),
                             ),
                             const SizedBox(height: 6),
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 6),
-                              child: Text(product["name"],
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14,
-                                      color: Colors.black87)),
+                              child: Text(
+                                product["name"],
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14,
+                                  color: Colors.black87,
+                                ),
+                              ),
                             ),
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                              child: Text("\$${product["price"]}",
-                                  style: const TextStyle(
-                                      fontSize: 12, color: Colors.black54)),
+                              child: Text(
+                                "\$${product["price"]}",
+                                style: const TextStyle(fontSize: 12, color: Colors.black54),
+                              ),
                             ),
                             ElevatedButton(
                               onPressed: () => _addToCart(product),
                               style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.deepPurple,
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12)),
-                                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6)),
-                              child: const Text("Add",
-                                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                                backgroundColor: Colors.lightBlue[300],
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                              ),
+                              child: const Text(
+                                "Add",
+                                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                              ),
                             )
                           ],
                         ),
@@ -232,7 +279,7 @@ class _CafeteriaPageState extends State<CafeteriaPage> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
-                  color: Colors.deepPurple,
+                  color: Colors.blueGrey,
                   borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
                   boxShadow: const [
                     BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, -3))
@@ -259,9 +306,10 @@ class _CafeteriaPageState extends State<CafeteriaPage> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12)),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
-                      child: const Text("Clear Cart", style: TextStyle(color: Colors.deepPurple)),
+                      child: const Text("Clear Cart", style: TextStyle(color: Colors.blue)),
                     ),
                   ],
                 ),
